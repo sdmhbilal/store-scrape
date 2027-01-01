@@ -149,7 +149,6 @@ export type SourceStatus = {
   code: string;
   name: string;
   kind: string;
-  permission_status: string;
   live_scraping: boolean;
   records: number;
   last_crawl: Run | null;

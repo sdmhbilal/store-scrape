@@ -5,9 +5,6 @@ import { count, label, when } from "../../lib/format";
 
 export const dynamic = "force-dynamic";
 
-const PERMISSION: Record<string, string> = {
-  reported: "Reported by the owner. The written approval has not been seen.",
-};
 
 const last = (run: Run | null) =>
   run ? (
@@ -33,7 +30,6 @@ export default async function Sources() {
             {[
               ["Type", label(source.kind)],
               ["Live collection", source.live_scraping ? "On" : "Off"],
-              ["Permission", PERMISSION[source.permission_status] ?? label(source.permission_status)],
               ["Records stored", count(source.records)],
               ["Last successful crawl", last(source.last_crawl)],
               ["Last successful import", last(source.last_import)],

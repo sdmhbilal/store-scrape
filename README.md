@@ -162,7 +162,7 @@ Every number is read from the database when the page loads.
 | `/changes` | Price, stock, content and status changes |
 | `/duplicates` | Possible duplicate pairs, with a form to record a decision. Nothing is merged |
 | `/errors` | Rejected records and failed requests |
-| `/sources` | Permission, live-collection switch, and the last crawl, import and CSV export |
+| `/sources` | Live-collection switch, and the last crawl, import and CSV export |
 
 - Coverage is measured against the parts of the site chosen for a crawl, never the whole TopDawg catalog.
 - "Interrupted" means a run was started but no process is working on it. Continue a crawl with `resume`.
