@@ -1,0 +1,82 @@
+// The top menu as one sliding row. Small screens keep the theme's own menu panel.
+//
+// 1. The row must not be positioned. The dropdowns are placed against the menu container,
+//    which is what keeps them from being cut off by the row's overflow.
+// -----------------------------------------------------------------------------
+
+.navCarousel-arrow {
+    display: none;
+}
+
+@include breakpoint("medium") {
+    .navPages {
+        align-items: center;
+        display: flex;
+    }
+
+    .navCarousel {
+        display: flex;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        position: static; // 1
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            scroll-behavior: smooth;
+        }
+
+        > .navPages-item {
+            flex: none;
+            scroll-snap-align: start;
+            white-space: nowrap;
+
+            &:first-child {
+                margin-left: auto;
+            }
+
+            &:last-child {
+                margin-right: auto;
+            }
+        }
+
+        .navPage-subMenu {
+            white-space: normal;
+        }
+    }
+
+    .navCarousel-arrow {
+        @include square(44px);
+        align-items: center;
+        background: none;
+        border: 0;
+        cursor: pointer;
+        display: flex;
+        flex: none;
+        justify-content: center;
+
+        &:disabled {
+            visibility: hidden;
+        }
+
+        .icon {
+            @include square(20px);
+            fill: stencilColor("navPages-color");
+        }
+
+        &:hover .icon {
+            fill: stencilColor("navPages-color-hover");
+        }
+    }
+
+    .header-logo {
+        margin-bottom: spacing("single");
+        margin-top: spacing("single");
+    }
+}

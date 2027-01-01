@@ -1,0 +1,10 @@
+# Records that TopDawg lists but that are not goods. They stay in the catalog and are never published.
+# Each pattern is a regular expression matched against the title, ignoring upper and lower case.
+excluded_titles = [
+    '^shipping protection by route$',
+    'topdawg (dev )?test product',
+]
+
+# TopDawg files records here when their details contradict each other. Products in any category
+# with this name are held back too.
+excluded_categories = ["Catalog Review"]

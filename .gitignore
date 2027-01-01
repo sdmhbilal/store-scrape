@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+data/topdawg/*
+!data/topdawg/.gitkeep
+data/bigcommerce/*
+!data/bigcommerce/.gitkeep

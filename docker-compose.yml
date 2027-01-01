@@ -1,0 +1,106 @@
+name: store-scrape
+
+# Ports are bound to this machine only.
+services:
+  postgres:
+    image: postgres:16-alpine
+    shm_size: 512mb  # Docker's default of 64 MB is too small for parallel work on 200,000 records.
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?set in .env}
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5433}:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  typesense:
+    image: typesense/typesense:29.0
+    environment:
+      TYPESENSE_DATA_DIR: /data
+      TYPESENSE_API_KEY: ${TYPESENSE_API_KEY:?set in .env}
+    ports: ["127.0.0.1:${TYPESENSE_PORT:-8108}:8108"]
+    volumes: ["typesense_data:/data"]
+    healthcheck:
+      # The image has no curl or wget.
+      test:
+        - CMD
+        - bash
+        - -c
+        - "exec 3<>/dev/tcp/127.0.0.1/8108 && printf 'GET /health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q true <&3"
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    build: ./backend
+    command: ["alembic", "upgrade", "head"]
+    environment: &backend_env
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      TYPESENSE_URL: http://typesense:8108
+      TYPESENSE_API_KEY: ${TYPESENSE_API_KEY}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      TOPDAWG_LIVE_SCRAPING: ${TOPDAWG_LIVE_SCRAPING:-false}
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  backend:
+    build: ./backend
+    environment: *backend_env
+    ports: ["127.0.0.1:${BACKEND_PORT:-8001}:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      typesense: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health/ready', timeout=5)"]
+      interval: 10s
+      timeout: 7s
+      retries: 6
+      start_period: 5s
+    restart: unless-stopped
+
+  # Crawls TopDawg and updates the catalog, search and store once a day. It catches up after the
+  # computer was asleep or off. Stop it with: docker compose stop daily
+  daily:
+    build: ./backend
+    command: ["python", "-m", "app.tasks.daily", "schedule"]
+    environment:
+      <<: *backend_env
+      TOPDAWG_PERMISSION_FILE: /srv/permission.txt
+      BIGCOMMERCE_STORE_HASH: ${BIGCOMMERCE_STORE_HASH:-}
+      BIGCOMMERCE_ACCESS_TOKEN: ${BIGCOMMERCE_ACCESS_TOKEN:-}
+      DAILY_UPDATE_TIME: ${DAILY_UPDATE_TIME:-03:00}
+      DAILY_UPDATE_TIMEZONE: ${DAILY_UPDATE_TIMEZONE:-UTC}
+    volumes: ["./docs/permission.txt:/srv/permission.txt:ro"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      typesense: { condition: service_healthy }
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    environment:
+      BACKEND_URL: http://backend:8000
+    ports: ["127.0.0.1:${FRONTEND_PORT:-3000}:3000"]
+    depends_on:
+      backend: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  typesense_data:

@@ -1,0 +1,7 @@
+{{#each product.custom_fields}}
+    {{#if name '===' 'Pack size'}}
+        {{#if value '!==' '1'}}
+            <p class="productView-packSize"><strong>{{name}}: {{value}}</strong><br>{{lang 'products.pack_price'}}</p>
+        {{/if}}
+    {{/if}}
+{{/each}}

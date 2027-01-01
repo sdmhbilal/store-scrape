@@ -1,0 +1,60 @@
+# What the crawl collects. Values must match the site's facet names exactly.
+# Reported counts are deliberately not stored here: each run reads them from the site.
+target_records = 200_000
+
+[[slices]]
+name = "automotive-boating"
+field = "department"
+value = "Automotive & Boating"
+
+[[slices]]
+name = "sports-outdoors"
+field = "department"
+value = "Sports & Outdoors"
+
+[[slices]]
+name = "equestrian-ranch"
+field = "department"
+value = "Equestrian & Ranch"
+
+[[slices]]
+name = "electronics"
+field = "department"
+value = "Electronics"
+
+[[slices]]
+name = "seasonal-parties"
+field = "department"
+value = "Seasonal & Parties"
+
+[[slices]]
+name = "health-beauty"
+field = "department"
+value = "Health & Beauty"
+
+[[slices]]
+name = "kids-babies-toys"
+field = "department"
+value = "Kids, Babies & Toys"
+
+[[slices]]
+name = "pets"
+field = "department"
+value = "Pets"
+
+[[slices]]
+name = "fashion-accessories"
+field = "department"
+value = "Fashion Accessories"
+
+[[slices]]
+name = "home-decor"
+field = "section"
+value = "Home Decor"
+
+# Partial slices run last and stop once target_records is reached.
+[[slices]]
+name = "kitchen-dining"
+field = "section"
+value = "Kitchen & Dining"
+partial = true

@@ -1,0 +1,253 @@
+{
+ "found": 325309,
+ "page": 1,
+ "facet_counts": [
+  {
+   "field_name": "department",
+   "counts": [
+    {
+     "value": "Home & Garden",
+     "count": 328024
+    },
+    {
+     "value": "Clothing",
+     "count": 108045
+    },
+    {
+     "value": "Fashion Accessories",
+     "count": 61448
+    }
+   ]
+  },
+  {
+   "field_name": "section",
+   "counts": [
+    {
+     "value": "Rugs & Mats",
+     "count": 145459
+    },
+    {
+     "value": "Women's Fashion ",
+     "count": 64300
+    },
+    {
+     "value": "Home Decor",
+     "count": 44750
+    }
+   ]
+  }
+ ],
+ "grouped_hits": [
+  {
+   "found": 20,
+   "group_key": [
+    "2362"
+   ],
+   "hits": [
+    {
+     "curated": true,
+     "document": {
+      "age_group": "Adults",
+      "brand": "Fox Outdoor",
+      "category": "Backpacks & Rucksacks",
+      "color": "Midnight Woodland Camo",
+      "department": "Sports & Outdoors",
+      "description": "Rio Grande 75 Backpack - Olive Drab Capacity : 75 Liters / 4,624 Cu.In<br> Compartments : 1<br> Pockets : 4 External<br>",
+      "gender": "Unisex",
+      "group_id": "2362",
+      "id": "564284",
+      "marketplace_availability": [
+       "walmart",
+       "ebay",
+       "amazon",
+       "tiktok"
+      ],
+      "msrp": 128.95,
+      "pack_of": "1",
+      "picture_url": "https://images.topdawg.com/487-99598640767.0.td_size_1.webp",
+      "price": 67.38,
+      "price_Business": 65.36,
+      "price_Business_Annually": 64.68,
+      "price_Business_Lite": 66.03,
+      "price_Premier": 60.64,
+      "price_Premier_Annually": 60.64,
+      "price_Scale": 63.34,
+      "price_Scale_Annually": 62.66,
+      "price_Start-Up": 67.38,
+      "quantity": true,
+      "section": "Bags & Packs",
+      "ship_from": "United States",
+      "sku": "487-99598640767",
+      "slug": "bags-packs-backpacks-rucksacks-fox-outdoor-products-rio-grande-backpack-099598640767__S000487B001525P000252V007__54-07675T",
+      "tdid": "S000487B001525P000252V007",
+      "thumbnail_url": "https://images.topdawg.com/487-99598640767.0.td_thumb.webp",
+      "title": "Rio Grande Backpack",
+      "upc": "099598640767",
+      "url": "sports-outdoors-supplies",
+      "urlpath": "sports-outdoors-supplies"
+     },
+     "highlight": {},
+     "highlights": []
+    }
+   ]
+  },
+  {
+   "group_key": [
+    "17467473191583614570"
+   ],
+   "hits": [
+    {
+     "curated": true,
+     "document": {
+      "age_group": "All Ages",
+      "brand": "Funky Flies",
+      "category": "Food & Water Bowls",
+      "color": "",
+      "department": "Pets",
+      "description": "Living on the coast? Catching those Cali vibes? Kicking back in a Florida beach town or chasing waves in Hawaii? This do",
+      "gender": "Unisex",
+      "group_id": "17467473191583614570",
+      "id": "1760245",
+      "marketplace_availability": [
+       "ebay"
+      ],
+      "msrp": 139.99,
+      "pack_of": "1 Feeding Stand",
+      "picture_url": "https://images.topdawg.com/3505-ffly-island-vibes.0.td_size_1.webp",
+      "price": 90,
+      "price_Business": 87.3,
+      "price_Business_Annually": 86.4,
+      "price_Business_Lite": 88.2,
+      "price_Premier": 81,
+      "price_Premier_Annually": 81,
+      "price_Scale": 84.6,
+      "price_Scale_Annually": 83.7,
+      "price_Start-Up": 90,
+      "quantity": true,
+      "section": "Food & Drink",
+      "ship_from": "United States",
+      "sku": "3505-ffly-island-vibes",
+      "slug": "food-drink-food-water-bowls-funky-flies-vt-island-time-elevated-skateboard-dog-feeding-stand-with-2-bowls__S003505B003675P000004V001__ffly-island-vibes",
+      "tdid": "S003505B003675P000004V001",
+      "thumbnail_url": "https://images.topdawg.com/3505-ffly-island-vibes.0.td_thumb.webp",
+      "title": "Island Time - Elevated Skateboard Dog Feeding Stand with 2 Bowls",
+      "upc": "",
+      "url": "pet-supplies",
+      "urlpath": "pet-supplies"
+     },
+     "highlight": {},
+     "highlights": []
+    }
+   ]
+  },
+  {
+   "found": 7,
+   "group_key": [
+    "375591"
+   ],
+   "hits": [
+    {
+     "curated": true,
+     "document": {
+      "age_group": "All Ages",
+      "brand": "Potala Dog Treats",
+      "category": "Dog Treats",
+      "color": "",
+      "department": "Pets",
+      "description": "Product Details\n\n    SIMPLE INGREDIENTS: Made with just three natural ingredients EUR Milk, Lime, and Salt.\n\n    AUTHENT",
+      "gender": "Unisex",
+      "group_id": "375591",
+      "id": "1720860",
+      "marketplace_availability": [
+       "ebay"
+      ],
+      "msrp": 34.99,
+      "pack_of": "1",
+      "picture_url": "https://images.topdawg.com/3387-Potala-XLV3-3CT.0.td_size_1.webp",
+      "price": 21,
+      "price_Business": 20.37,
+      "price_Business_Annually": 20.16,
+      "price_Business_Lite": 20.58,
+      "price_Premier": 18.9,
+      "price_Premier_Annually": 18.9,
+      "price_Scale": 19.74,
+      "price_Scale_Annually": 19.53,
+      "price_Start-Up": 21,
+      "quantity": true,
+      "section": "Treats",
+      "ship_from": "United States",
+      "sku": "3387-Potala-XLV3-3CT",
+      "slug": "treats-dog-treats-potala-dog-treats-potala-dog-chew-860014801778__S003387B003583P000001V002__Potala-XLV3-3CT",
+      "tdid": "S003387B003583P000001V002",
+      "thumbnail_url": "https://images.topdawg.com/3387-Potala-XLV3-3CT.0.td_thumb.webp",
+      "title": "Potala Dog Chew",
+      "upc": "860014801778",
+      "url": "pet-supplies",
+      "urlpath": "pet-supplies"
+     },
+     "highlight": {},
+     "highlights": []
+    }
+   ]
+  },
+  {
+   "found": 1,
+   "group_key": [
+    "17467473191583677519"
+   ],
+   "hits": [
+    {
+     "document": {
+      "age_group": "Adult",
+      "brand": "HomeRoots",
+      "category": "Sculptures",
+      "color": "",
+      "department": "Home & Garden",
+      "description": "This 67-inch unfinished solid wood hand painted sailboat model boat will add a beautiful decorative accent to your decor",
+      "gender": "Unisex",
+      "group_id": "17467473191583677519",
+      "id": "1825830",
+      "marketplace_availability": [
+       "ebay"
+      ],
+      "msrp": 72955.99,
+      "pack_of": "1",
+      "picture_url": "https://images.topdawg.com/221-624608.0.td_size_1.webp",
+      "price": 40579.07,
+      "price_Business": 39361.7,
+      "price_Business_Annually": 38955.91,
+      "price_Business_Lite": 39767.49,
+      "price_Premier": 36521.16,
+      "price_Premier_Annually": 36521.16,
+      "price_Scale": 38144.32,
+      "price_Scale_Annually": 37738.53,
+      "price_Start-Up": 40579.07,
+      "quantity": true,
+      "section": "Home Decor",
+      "ship_from": "United States",
+      "sku": "221-624608",
+      "slug": "home-decor-sculptures-homerootsco-67-unfinished-solid-wood-hand-painted-sailboat-model-boat__S000221B001076P194934V001__624608",
+      "tdid": "S000221B001076P194934V001",
+      "thumbnail_url": "https://images.topdawg.com/221-624608.0.td_thumb.webp",
+      "title": "67\" Unfinished Solid Wood Hand Painted Sailboat Model Boat",
+      "upc": "",
+      "url": "home-garden-supplies",
+      "urlpath": "home-garden-supplies"
+     },
+     "highlight": {},
+     "highlights": [],
+     "text_match": 100,
+     "text_match_info": {
+      "best_field_score": "0",
+      "best_field_weight": 12,
+      "fields_matched": 4,
+      "num_tokens_dropped": 1,
+      "score": "100",
+      "tokens_matched": 0,
+      "typo_prefix_score": 255
+     }
+    }
+   ]
+  }
+ ]
+}

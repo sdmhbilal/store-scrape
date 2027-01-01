@@ -1,0 +1,21 @@
+# Source category names that are misspelled or repeat another name.
+# Add only clear cases: records under both names end up in one category.
+[aliases]
+"avel Accessories" = "Travel Accessories"
+"Dog Bandana" = "Dog Bandanas"
+"Dog Harness" = "Dog Harnesses"
+"Earings" = "Earrings"
+"Earring" = "Earrings"
+"Face Mask" = "Face Masks"
+"Fashion Accesories" = "Fashion Accessories"
+"Groomping Supplies" = "Grooming Supplies"
+"Headband" = "Headbands"
+"Key Chains" = "Keychains"
+"Keychain" = "Keychains"
+"Music Box" = "Music Boxes"
+"Neckalces" = "Necklaces"
+"Necklace" = "Necklaces"
+"Odor Elminators" = "Odor Eliminators"
+"Party & Occasions" = "Parties & Occasions"
+"Pendant Neckalces" = "Pendant Necklaces"
+"Pets Beds" = "Pet Beds"

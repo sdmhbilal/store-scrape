@@ -1,0 +1,38 @@
+{{!-- Shows the products starred as "Featured" in the BigCommerce product list. --}}
+<section class="productBanner"
+    aria-label="{{lang 'home.banner_label'}}"
+    data-slick='{
+        "mobileFirst": true,
+        "slidesToShow": 1,
+        "slidesToScroll": 1,
+        "autoplay": true,
+        "autoplaySpeed": 6000,
+        "slide": "[data-banner-slide]"
+    }'
+>
+    {{#each products}}
+    <div data-banner-slide class="productBanner-slide">
+        <div class="productBanner-inner">
+            <div class="productBanner-text">
+                {{#if category.[0]}}
+                    <p class="productBanner-department">{{first (split category.[0] '/')}}</p>
+                {{/if}}
+                <h2 class="productBanner-name">{{name}}</h2>
+                {{#if price.without_tax}}
+                    <p class="productBanner-price">{{price.without_tax.formatted}}</p>
+                {{else if price.with_tax}}
+                    <p class="productBanner-price">{{price.with_tax.formatted}}</p>
+                {{/if}}
+                <a class="button button--primary productBanner-action" href="{{url}}" aria-label="{{lang 'home.banner_action'}}: {{name}}">{{lang 'home.banner_action'}}</a>
+            </div>
+            <a class="productBanner-picture" href="{{url}}" aria-hidden="true" tabindex="-1">
+                <img class="productBanner-image" src="{{getImageSrcset image 1x='640w'}}" srcset="{{getImageSrcset image use_default_sizes=true}}" sizes="(min-width: 801px) 480px, 90vw" alt="">
+            </a>
+        </div>
+    </div>
+    {{/each}}
+    {{#if products.length '>' 1}}
+        {{> components/carousel-content-announcement}}
+        {{> components/carousel-play-pause-button}}
+    {{/if}}
+</section>

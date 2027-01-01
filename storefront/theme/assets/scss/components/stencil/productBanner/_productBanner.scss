@@ -1,0 +1,137 @@
+// Home page banner: one featured product per slide, words on the left and its photo on the right.
+//
+// 1. Supplier photos have a white background. Multiplying makes the white take the banner's color.
+//    The slide needs its own background, because the slider blocks blending with anything behind it.
+// 2. Until the slider starts, show only the first slide.
+// 3. Close the gap the page leaves under the header, as the theme's own hero carousel does.
+// -----------------------------------------------------------------------------
+
+$productBanner-background: #e9eef5;
+
+.productBanner {
+    background: $productBanner-background;
+    margin: (-(spacing("single"))) 0 spacing("double"); // 3
+
+    @include breakpoint("medium") {
+        margin-top: -(spacing("single") + spacing("base")); // 3
+    }
+
+    &:not(.slick-initialized) .productBanner-slide:not(:first-child) { // 2
+        display: none;
+    }
+
+    .slick-prev,
+    .slick-next {
+        background-color: transparent;
+        border: 0;
+        margin: 0;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .slick-prev {
+        left: spacing("half");
+    }
+
+    .slick-next {
+        right: spacing("half");
+    }
+
+    .slick-dots {
+        bottom: spacing("half");
+
+        li {
+            background: none;
+        }
+    }
+
+    .carousel-play-pause-button {
+        background: none;
+        border: 0;
+        bottom: spacing("half");
+        color: stencilColor("color-textSecondary");
+        font-size: 14px;
+    }
+}
+
+.productBanner-slide {
+    background: $productBanner-background; // 1
+}
+
+.productBanner-inner {
+    align-items: center;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: spacing("single");
+    margin: 0 auto;
+    max-width: 1100px;
+    padding: spacing("single") 56px 64px;
+
+    @include breakpoint("medium") {
+        flex-direction: row;
+        gap: spacing("double");
+        height: 440px;
+        padding: spacing("single") 80px 56px;
+    }
+}
+
+.productBanner-text {
+    text-align: center;
+
+    @include breakpoint("medium") {
+        flex: 1;
+        text-align: left;
+    }
+}
+
+.productBanner-department {
+    color: stencilColor("color-textSecondary");
+    font-weight: fontWeight("bold");
+    margin: 0 0 spacing("half");
+}
+
+.productBanner-name {
+    display: -webkit-box;
+    font-size: 24px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-height: 1.25;
+    margin: 0 0 spacing("half");
+    overflow: hidden;
+
+    @include breakpoint("medium") {
+        font-size: 38px;
+    }
+}
+
+.productBanner-price {
+    font-size: 20px;
+    font-weight: fontWeight("bold");
+    margin: 0 0 spacing("single");
+
+    @include breakpoint("medium") {
+        font-size: 24px;
+    }
+}
+
+.productBanner-action {
+    margin: 0;
+}
+
+.productBanner-picture {
+    display: block;
+    height: 220px;
+    width: 100%;
+
+    @include breakpoint("medium") {
+        flex: 1;
+        height: 100%;
+    }
+}
+
+.productBanner .productBanner-image {
+    height: 100%;
+    mix-blend-mode: multiply; // 1
+    object-fit: contain;
+    width: 100%;
+}
