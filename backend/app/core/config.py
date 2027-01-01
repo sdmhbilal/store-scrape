@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     bigcommerce_store_hash: str = Field(default="", pattern=r"^[a-z0-9]*$")
     bigcommerce_access_token: SecretStr = SecretStr("")
 
+    # The public demo: nothing can be changed through the API.
+    read_only: bool = False
+    cloud_database_url: SecretStr = SecretStr("")
+
     log_level: str = "INFO"
     topdawg_live_scraping: bool = False
     topdawg_permission_file: Path = Path(__file__).parents[3] / "docs" / "permission.txt"

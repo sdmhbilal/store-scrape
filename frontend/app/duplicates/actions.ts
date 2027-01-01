@@ -2,7 +2,7 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { reviewDuplicate } from "../../lib/backend";
+import { DEMO, reviewDuplicate } from "../../lib/backend";
 import { listUrl, REVIEWER_COOKIE } from "./options";
 
 export async function review(form: FormData): Promise<void> {
@@ -10,6 +10,7 @@ export async function review(form: FormData): Promise<void> {
   const id = Number(text("id"));
   const reviewer = text("reviewer");
   const saved =
+    !DEMO &&
     Number.isSafeInteger(id) &&
     id > 0 &&
     (await reviewDuplicate(id, { decision: text("decision"), reviewer, note: text("note") || null }));

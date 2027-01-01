@@ -1,0 +1,33 @@
+# Render blueprint for the read-only demo: a free database and a free web service.
+databases:
+  - name: store-scrape-db
+    plan: free
+    region: virginia
+    databaseName: catalog
+    user: catalog
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: store-scrape-api
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./backend/Dockerfile.cloud
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: READ_ONLY
+        value: "true"
+      - key: TYPESENSE_API_KEY
+        generateValue: true
+      - key: POSTGRES_USER
+        fromDatabase: { name: store-scrape-db, property: user }
+      - key: POSTGRES_PASSWORD
+        fromDatabase: { name: store-scrape-db, property: password }
+      - key: POSTGRES_DB
+        fromDatabase: { name: store-scrape-db, property: database }
+      - key: POSTGRES_HOST
+        fromDatabase: { name: store-scrape-db, property: host }
+      - key: POSTGRES_PORT
+        fromDatabase: { name: store-scrape-db, property: port }

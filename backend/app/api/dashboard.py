@@ -56,6 +56,8 @@ def duplicates(
 
 @router.post("/duplicates/{candidate_id}/review", status_code=204)
 def review_duplicate(session: SessionDep, candidate_id: int, body: schema.ReviewRequest) -> None:
+    if get_settings().read_only:
+        raise HTTPException(403, "This copy is read-only")
     try:
         review(session, candidate_id, body.decision, body.reviewer, body.note)
     except ValueError as error:

@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 
 const BACKEND_URL = process.env.BACKEND_URL ?? "http://127.0.0.1:8001";
 
+/** The public demo: read-only, on a free server that needs about a minute to wake up. */
+export const DEMO = process.env.DEMO_MODE === "true";
+const TIMEOUT_MS = DEMO ? 150_000 : 8_000;
+
 export type Readiness = { status: "ready" | "not_ready"; database: boolean; typesense: boolean };
 
 async function get(path: string, init?: RequestInit): Promise<Response | null> {
@@ -10,7 +14,7 @@ async function get(path: string, init?: RequestInit): Promise<Response | null> {
     return await fetch(`${BACKEND_URL}${path}`, {
       ...init,
       cache: "no-store",
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
   } catch {
     return null;

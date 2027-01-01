@@ -194,6 +194,20 @@ cd backend && .venv/bin/python -m app.tasks.daily run    # update now
 
 After changing `.env` or the backend code, run `docker compose up -d --build daily`.
 
+## Online demo
+
+A read-only copy with a sample of 5,000 real products runs on free plans: `render.yaml` sets up the API and database on Render, and the dashboard in `frontend` runs on Vercel.
+
+- **Render:** create a Blueprint from this repository.
+- **Vercel:** import the repository with `frontend` as the root directory, and set `BACKEND_URL` to the Render address and `DEMO_MODE` to `true`.
+- **Data:** put the database's external address in `.env` as `CLOUD_DATABASE_URL`, then run the command below from `backend/` and restart the Render service.
+
+```sh
+.venv/bin/python -m app.tasks.cloud_copy    # replaces the sample; this catalog is only read
+```
+
+The server sleeps when idle and takes a minute or two to wake. Search follows about two minutes later. Render deletes free databases after 30 days: create a new one and copy the sample again. Crawls and store updates never run online.
+
 ## Endpoints
 
 | Path | Returns |

@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { DEMO } from "../lib/backend";
 import "./globals.css";
 
-export const metadata: Metadata = { title: "Catalog dashboard" };
+export const metadata: Metadata = {
+  title: "Catalog dashboard",
+  robots: DEMO ? { index: false, follow: false } : undefined,
+};
+// Vercel's limit in seconds: long enough for a sleeping demo server to wake up.
+export const maxDuration = 180;
 
 const PAGES = [
   ["/", "Overview"],
@@ -28,6 +34,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             ))}
           </nav>
         </header>
+        {DEMO && (
+          <p className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-sm">
+            Portfolio demo with a sample of real products from a catalog of 200,000 variants. Nothing can be changed here.
+          </p>
+        )}
         {children}
       </body>
     </html>

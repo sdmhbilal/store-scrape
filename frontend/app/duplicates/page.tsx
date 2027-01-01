@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { Note, Page, Pager, Tabs, Unavailable } from "../../components/ui";
-import { getDashboard, type DuplicatePage, type DuplicateSide } from "../../lib/backend";
+import { DEMO, getDashboard, type DuplicatePage, type DuplicateSide } from "../../lib/backend";
 import { count, label, pageNumber } from "../../lib/format";
 import { review } from "./actions";
 import { listUrl, REVIEWER_COOKIE, RULES, STATUSES } from "./options";
@@ -70,7 +70,7 @@ export default async function Duplicates({ searchParams }: Props) {
   return (
     <Page title="Possible duplicates">
       <Note>
-        Your decision is saved with your name. Products are never merged or removed. Values that differ are in bold.
+        {!DEMO && "Your decision is saved with your name. "}Products are never merged or removed. Values that differ are in bold.
       </Note>
       <Tabs items={STATUSES.map((name) => ({ label: label(name), href: listUrl(name, rule), active: name === status }))} />
       {data && (
@@ -103,7 +103,7 @@ export default async function Duplicates({ searchParams }: Props) {
               <Side side={pair.a} other={pair.b} />
               <Side side={pair.b} other={pair.a} />
             </div>
-            <form action={review} className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+            {!DEMO && <form action={review} className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
               <input type="hidden" name="id" value={pair.id} />
               <input type="hidden" name="status" value={status} />
               <input type="hidden" name="rule" value={rule ?? ""} />
@@ -134,7 +134,7 @@ export default async function Duplicates({ searchParams }: Props) {
                   Different products
                 </button>
               )}
-            </form>
+            </form>}
           </li>
         ))}
       </ul>

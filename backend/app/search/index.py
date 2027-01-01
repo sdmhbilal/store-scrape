@@ -124,7 +124,7 @@ class CatalogIndex:
         self._client = client
         self._alias = alias
 
-    def rebuild(self) -> dict[str, Any]:
+    def rebuild(self, record: bool = True) -> dict[str, Any]:
         """Fill a new collection, check it, then switch to it. Search keeps working."""
         started = self._database_time()
         name = f"{self._alias}_{started:%Y%m%d%H%M%S%f}"
@@ -149,7 +149,10 @@ class CatalogIndex:
             old = collection["name"]
             if old != name and old.rpartition("_")[0] == self._alias:
                 self._client.request("DELETE", f"/collections/{old}")
-        return self._record("rebuild", started, {"indexed": sent, "removed": 0})
+        counters = {"indexed": sent, "removed": 0}
+        if not record:
+            return {"mode": "rebuild"} | counters
+        return self._record("rebuild", started, counters)
 
     def update(self) -> dict[str, Any]:
         """Send only variants that changed since the last run."""
