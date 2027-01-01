@@ -1,8 +1,14 @@
 # Store catalog platform
 
-Collects real product data from TopDawg, processes and searches it, and will publish selected products to BigCommerce. The target is 200,000 products.
+Collects real product data from TopDawg, cleans and prices it, makes it searchable, and publishes selected products to a BigCommerce store.
 
-**Status:** All 10 phases are complete; what remains before launch is listed in `docs/roadmap.md`. 20 test products are in the BigCommerce trial store, and the storefront theme is published there. The store has not launched. Selling prices are wholesale × 1.25. The catalog holds 89,731 products with 200,102 variants, all created from TopDawg records (see `docs/crawl-report.md`). Live scraping is off by default. See `docs/roadmap.md`.
+This is a portfolio project, not a real shop. Orders are not fulfilled.
+
+- **Catalog:** 89,731 products with 200,102 variants, all created from TopDawg records.
+- **Store:** 220 of those products are in a BigCommerce trial store, with a customized Cornerstone theme. Selling prices are wholesale × 1.25.
+- **Updates:** a daily job can collect changes and pass them on to search and the store. Live collection is off by default.
+
+**Built with:** Python, FastAPI, SQLAlchemy, Postgres, Typesense, Next.js, Docker and BigCommerce Stencil.
 
 **Data rule:** only real source records may enter the catalog database. There is no seed data. Tests use a separate database.
 
@@ -15,7 +21,7 @@ Collects real product data from TopDawg, processes and searches it, and will pub
 | Postgres 16 | 127.0.0.1:5433 | Catalog database |
 | Typesense | 127.0.0.1:8108 | Search |
 
-All ports accept connections from this machine only. The dashboard and API have no login yet, so do not expose them.
+All ports accept connections from this machine only. The dashboard and API have no login, so do not expose them.
 
 ## Start
 
@@ -68,7 +74,7 @@ From `backend/`:
 .venv/bin/python -m app.scraping.cli resume RUN_ID
 ```
 
-`run` without `--slice` covers everything in `config/topdawg_scope.toml`. `run` and `resume` refuse to start unless `TOPDAWG_LIVE_SCRAPING=true` and `docs/permission.txt` exists.
+`run` without `--slice` covers everything in `config/topdawg_scope.toml`. `run` and `resume` refuse to start unless `TOPDAWG_LIVE_SCRAPING=true` and a permission record exists at `docs/permission.txt`. That file is private and not in this repository. Create your own only if TopDawg has given you permission.
 
 A crawl saves source records unchanged in `source_product_records`. To create or update products from a finished crawl:
 
@@ -186,7 +192,7 @@ docker compose stop daily           # stop the schedule
 cd backend && .venv/bin/python -m app.tasks.daily run    # update now
 ```
 
-After changing `.env` or the backend code, run `docker compose up -d --build daily`. Speed at different catalog sizes is in `docs/performance-report.md`.
+After changing `.env` or the backend code, run `docker compose up -d --build daily`.
 
 ## Endpoints
 
@@ -208,4 +214,3 @@ After changing `.env` or the backend code, run `docker compose up -d --build dai
 - `data/topdawg`: official CSV exports, ignored by git
 - `backend/scripts`: the benchmark
 - `storefront`: the BigCommerce theme and its preview script
-- `docs`: access review, permission record, architecture, roadmap, and the pilot, crawl and performance reports
